@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+
+        <!-- ═══════ Module categories (one per independent role) ════════ -->
+        <record id="module_category_construction" model="ir.module.category">
+            <field name="name">Construction</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="module_category_construction_pm" model="ir.module.category">
+            <field name="name">Construction: PM Role</field>
+            <field name="sequence">51</field>
+        </record>
+        <record id="module_category_construction_fm" model="ir.module.category">
+            <field name="name">Construction: FM Role</field>
+            <field name="sequence">52</field>
+        </record>
+        <record id="module_category_construction_gm" model="ir.module.category">
+            <field name="name">Construction: GM Role</field>
+            <field name="sequence">53</field>
+        </record>
+
+        <!-- ═══════ Privilege: Construction (User / Manager) ════════════ -->
+        <record id="privilege_construction" model="res.groups.privilege">
+            <field name="name">Construction</field>
+            <field name="sequence">1</field>
+            <field name="category_id" ref="module_category_construction"/>
+        </record>
+
+        <record id="group_construction_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="privilege_id" ref="privilege_construction"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="group_construction_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="privilege_id" ref="privilege_construction"/>
+            <field name="implied_ids" eval="[(4, ref('group_construction_user'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <!-- ═══════ Privilege: Project Manager (own category) ══════════ -->
+        <record id="privilege_construction_project_manager" model="res.groups.privilege">
+            <field name="name">Project Manager</field>
+            <field name="sequence">1</field>
+            <field name="category_id" ref="module_category_construction_pm"/>
+        </record>
+
+        <record id="group_construction_project_manager" model="res.groups">
+            <field name="name">Project Manager</field>
+            <field name="privilege_id" ref="privilege_construction_project_manager"/>
+            <field name="implied_ids" eval="[(4, ref('group_construction_user'))]"/>
+        </record>
+
+        <!-- ═══════ Privilege: Financial Manager (own category) ════════ -->
+        <record id="privilege_construction_financial_manager" model="res.groups.privilege">
+            <field name="name">Financial Manager</field>
+            <field name="sequence">1</field>
+            <field name="category_id" ref="module_category_construction_fm"/>
+        </record>
+
+        <record id="group_construction_financial_manager" model="res.groups">
+            <field name="name">Financial Manager</field>
+            <field name="privilege_id" ref="privilege_construction_financial_manager"/>
+            <field name="implied_ids" eval="[(4, ref('group_construction_user'))]"/>
+        </record>
+
+        <!-- ═══════ Privilege: General Manager (own category) ══════════ -->
+        <record id="privilege_construction_general_manager" model="res.groups.privilege">
+            <field name="name">General Manager</field>
+            <field name="sequence">1</field>
+            <field name="category_id" ref="module_category_construction_gm"/>
+        </record>
+
+        <record id="group_construction_general_manager" model="res.groups">
+            <field name="name">General Manager</field>
+            <field name="privilege_id" ref="privilege_construction_general_manager"/>
+            <field name="implied_ids" eval="[(4, ref('group_construction_user'))]"/>
+        </record>
+    </data>
+</odoo>

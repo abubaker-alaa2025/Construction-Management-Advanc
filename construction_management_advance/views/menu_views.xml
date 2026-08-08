@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+<menuitem id="menu_construction_root"
+          name="Construction"
+          sequence="50"
+          groups="construction_management_advance.group_construction_user"
+          web_icon="construction_management_advance,static/description/icon.png"/>
+
+
+<menuitem id="menu_construction_dashboard"
+          name="Dashboard"
+          parent="menu_construction_root"
+          sequence="1"
+          action="action_construction_dashboard"
+          groups="construction_management_advance.group_construction_general_manager,construction_management_advance.group_construction_financial_manager"/>
+
+<menuitem id="menu_job_costs"
+          name="Job Costs"
+          parent="menu_construction_root"
+          sequence="10"
+          action="action_job_cost_sheet"
+          groups="construction_management_advance.group_construction_user"/>
+
+<!-- Submenu under Job Costs with same name and same action -->
+<menuitem id="menu_job_costs_sub"
+          name="Job Costs"
+          parent="menu_job_costs"
+          sequence="10"
+          action="action_job_cost_sheet"
+          groups="construction_management_advance.group_construction_user"/>
+
+<menuitem id="menu_construction_projects"
+          name="Projects"
+          parent="menu_construction_root"
+          sequence="20"
+          action="action_construction_projects"
+          groups="construction_management_advance.group_construction_user"/>
+
+<!-- Job Orders submenu -->
+<menuitem id="menu_job_orders_root"
+          name="Job Orders"
+          parent="menu_construction_root"
+          sequence="30"
+          groups="construction_management_advance.group_construction_user"/>
+<menuitem id="menu_job_orders"
+          name="Job Orders"
+          parent="menu_job_orders_root"
+          sequence="10"
+          action="action_job_order"/>
+
+<!-- Estimations -->
+<menuitem id="menu_job_estimations"
+          name="Estimations"
+          parent="menu_construction_root"
+          sequence="35"
+          action="action_job_estimation"
+          groups="construction_management_advance.group_construction_user"/>
+
+<menuitem id="menu_sub_contractors"
+          name="Sub Contractors"
+          parent="menu_construction_root"
+          sequence="40"
+          action="action_subcontractor"
+          groups="construction_management_advance.group_construction_user"/>
+
+
+<menuitem id="menu_materials_boq"
+          name="Materials / BOQ"
+          parent="menu_construction_root"
+          sequence="50"
+          groups="construction_management_advance.group_construction_user"/>
+
+<menuitem id="menu_materials_only"
+          name="Material"
+          parent="menu_materials_boq"
+          sequence="10"
+          action="action_material_storable_only"
+          groups="construction_management_advance.group_construction_user"/>
+
+<menuitem id="menu_materials_requisitions_boq"
+          name="Material Requisitions / BOQ"
+          parent="menu_materials_boq"
+          sequence="20"
+          action="action_material_requisition"
+          groups="construction_management_advance.group_construction_user"/>
+
+
+<!-- Configuration -->
+<menuitem id="menu_construction_config"
+          name="Configuration"
+          parent="menu_construction_root"
+          sequence="100"
+          groups="construction_management_advance.group_construction_manager"/>
+<menuitem id="menu_job_type_config"
+          name="Job Types"
+          parent="menu_construction_config"
+          sequence="10"
+          action="action_job_type"/>
+<menuitem id="menu_timesheet_entry_type_config"
+          name="Timesheet Entry Types"
+          parent="menu_construction_config"
+          sequence="25"
+          action="action_timesheet_entry_type"/>
+
+<menuitem id="menu_construction_public_holiday_config"
+          name="Public Holidays"
+          parent="menu_construction_config"
+          sequence="20"
+          action="action_construction_public_holiday"/>
+<menuitem id="menu_create_timesheet"
+          name="Create Timesheets"
+          parent="menu_construction_config"
+          sequence="30"
+          action="action_create_timesheet_wizard"/>
+
+
+<!-- Purchase Requisitions as standalone application -->
+<menuitem id="menu_purchase_req_root"
+          name="Requisition"
+          sequence="55"
+          groups="construction_management_advance.group_construction_user"
+          web_icon="construction_management_advance,static/description/icon_requisition.png"/>
+
+<menuitem id="menu_purchase_req_list"
+          name="Requisitions"
+          parent="menu_purchase_req_root"
+          sequence="10"
+          action="action_material_requisition"
+          groups="construction_management_advance.group_construction_user"/>
+
+</data>
+</odoo>

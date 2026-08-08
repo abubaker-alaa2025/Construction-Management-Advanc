@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+<!-- ── Job Cost Sheet Report ─────────────────────────────────────────── -->
+<record id="action_report_job_cost_sheet" model="ir.actions.report">
+    <field name="name">Job Cost Sheet</field>
+    <field name="model">job.cost.sheet</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">construction_management_advance.report_job_cost_sheet</field>
+    <field name="report_file">construction_management_advance.report_job_cost_sheet</field>
+    <field name="binding_model_id" ref="model_job_cost_sheet"/>
+    <field name="binding_type">report</field>
+</record>
+
+<template id="report_job_cost_sheet">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="sheet">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-family: Arial, sans-serif; font-size: 12px;">
+                    <!-- Title -->
+                    <div style="background:#0f3460;color:white;padding:14px 20px;margin-bottom:16px;border-radius:4px;">
+                        <h2 style="margin:0;font-size:18px;">Job Cost Sheet</h2>
+                        <span style="font-size:13px;opacity:0.8;"><t t-esc="sheet.number"/></span>
+                    </div>
+                    <!-- Header Info -->
+                    <table style="width:100%;margin-bottom:16px;">
+                        <tr>
+                            <td style="width:50%;vertical-align:top;">
+                                <table>
+                                    <tr><td style="font-weight:bold;padding:3px 8px 3px 0;">Project:</td>
+                                        <td><t t-esc="sheet.project_id.name"/></td></tr>
+                                    <tr><td style="font-weight:bold;padding:3px 8px 3px 0;">Customer:</td>
+                                        <td><t t-esc="sheet.customer_id.name"/></td></tr>
+                                    <tr><td style="font-weight:bold;padding:3px 8px 3px 0;">Contract Value:</td>
+                                        <td><t t-esc="sheet.contract_value"/>
+                                            <t t-esc="sheet.currency_id.name"/></td></tr>
+                                </table>
+                            </td>
+                            <td style="width:50%;vertical-align:top;">
+                                <table>
+                                    <tr><td style="font-weight:bold;padding:3px 8px 3px 0;">Reference:</td>
+                                        <td><t t-esc="sheet.number"/></td></tr>
+                                    <tr><td style="font-weight:bold;padding:3px 8px 3px 0;">Status:</td>
+                                        <td><t t-esc="sheet.state"/></td></tr>
+                                    <tr><td style="font-weight:bold;padding:3px 8px 3px 0;">Start Date:</td>
+                                        <td><t t-esc="sheet.date_start"/></td></tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Materials -->
+                    <t t-if="sheet.material_line_ids">
+                        <h4 style="background:#f0f2f5;padding:6px 10px;margin:0 0 4px;">🧱 Materials</h4>
+                        <table class="table table-sm table-bordered" style="width:100%;margin-bottom:12px;font-size:11px;">
+                            <thead style="background:#0f3460;color:white;">
+                                <tr>
+                                    <th style="padding:5px;">Description</th>
+                                    <th style="padding:5px;text-align:center;">UOM</th>
+                                    <th style="padding:5px;text-align:right;">Planned Qty</th>
+                                    <th style="padding:5px;text-align:right;">Unit Cost</th>
+                                    <th style="padding:5px;text-align:right;">Total</th>
+                                    <th style="padding:5px;text-align:right;">Actual Purch.</th>
+                                    <th style="padding:5px;text-align:right;">Actual Vendor</th>
+                                    <th style="padding:5px;text-align:center;">%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="sheet.material_line_ids" t-as="line">
+                                    <tr t-att-style="'background:' + ('#fff2f2' if line.budget_exceeded else '#fff')">
+                                        <td style="padding:4px;"><t t-esc="line.description or line.product_id.name"/></td>
+                                        <td style="padding:4px;text-align:center;"><t t-esc="line.uom_id.name"/></td>
+                                        <td style="padding:4px;text-align:right;"><t t-esc="line.planned_qty"/></td>
+                                        <td style="padding:4px;text-align:right;"><t t-esc="line.cost_per_unit"/></td>
+                                        <td style="padding:4px;text-align:right;font-weight:bold;"><t t-esc="line.total_cost"/></td>
+                                        <td style="padding:4px;text-align:right;"><t t-esc="line.actual_purchase_qty"/></td>
+                                        <td style="padding:4px;text-align:right;"><t t-esc="line.actual_vendor_qty"/></td>
+                                        <td style="padding:4px;text-align:center;"><t t-esc="'%.0f%%' % line.completion_rate"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot style="background:#f8f9fa;">
+                                <tr>
+                                    <td colspan="4" style="padding:5px;font-weight:bold;">Total Materials</td>
+                                    <td style="padding:5px;text-align:right;font-weight:bold;">
+                                        <t t-esc="sheet.total_material_cost"/>
+                                        <t t-esc="sheet.currency_id.name"/>
+                                    </td>
+                                    <td colspan="3"/>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </t>
+
+                    <!-- Labour -->
+                    <t t-if="sheet.labour_line_ids">
+                        <h4 style="background:#f0f2f5;padding:6px 10px;margin:0 0 4px;">👷 Labour</h4>
+                        <table class="table table-sm table-bordered" style="width:100%;margin-bottom:12px;font-size:11px;">
+                            <thead style="background:#0f3460;color:white;">
+                                <tr>
+                                    <th style="padding:5px;">Description</th>
+                                    <th style="padding:5px;text-align:center;">UOM</th>
+                                    <th style="padding:5px;text-align:right;">Planned Qty</th>
+                                    <th style="padding:5px;text-align:right;">Unit Cost</th>
+                                    <th style="padding:5px;text-align:right;">Total</th>
+                                    <th style="padding:5px;text-align:center;">%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="sheet.labour_line_ids" t-as="line">
+                                    <tr>
+                                        <td style="padding:4px;"><t t-esc="line.description or line.product_id.name"/></td>
+                                        <td style="padding:4px;text-align:center;"><t t-esc="line.uom_id.name"/></td>
+                                        <td style="padding:4px;text-align:right;"><t t-esc="line.planned_qty"/></td>
+                                        <td style="padding:4px;text-align:right;"><t t-esc="line.cost_per_unit"/></td>
+                                        <td style="padding:4px;text-align:right;font-weight:bold;"><t t-esc="line.total_cost"/></td>
+                                        <td style="padding:4px;text-align:center;"><t t-esc="'%.0f%%' % line.completion_rate"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot style="background:#f8f9fa;">
+                                <tr>
+                                    <td colspan="4" style="padding:5px;font-weight:bold;">Total Labour</td>
+                                    <td style="padding:5px;text-align:right;font-weight:bold;">
+                                        <t t-esc="sheet.total_labour_cost"/>
+                                        <t t-esc="sheet.currency_id.name"/>
+                                    </td>
+                                    <td/>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </t>
+
+                    <!-- Financial Summary -->
+                    <div style="margin-top:16px;border:2px solid #0f3460;border-radius:6px;padding:12px;">
+                        <h4 style="margin:0 0 10px;color:#0f3460;">Financial Summary</h4>
+                        <table style="width:100%;">
+                            <tr>
+                                <td style="padding:4px 0;">Total Material Cost:</td>
+                                <td style="text-align:right;font-weight:bold;">
+                                    <t t-esc="sheet.total_material_cost"/>
+                                    <t t-esc="sheet.currency_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:4px 0;">Total Labour Cost:</td>
+                                <td style="text-align:right;font-weight:bold;">
+                                    <t t-esc="sheet.total_labour_cost"/>
+                                    <t t-esc="sheet.currency_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:4px 0;">Total Overhead Cost:</td>
+                                <td style="text-align:right;font-weight:bold;">
+                                    <t t-esc="sheet.total_overhead_cost"/>
+                                    <t t-esc="sheet.currency_id.name"/>
+                                </td>
+                            </tr>
+                            <tr style="border-top:1px solid #ccc;">
+                                <td style="padding:6px 0;font-size:13px;font-weight:bold;">Total Cost:</td>
+                                <td style="text-align:right;font-size:13px;font-weight:bold;color:#0f3460;">
+                                    <t t-esc="sheet.total_cost"/>
+                                    <t t-esc="sheet.currency_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:4px 0;">Contract Value:</td>
+                                <td style="text-align:right;">
+                                    <t t-esc="sheet.contract_value"/>
+                                    <t t-esc="sheet.currency_id.name"/>
+                                </td>
+                            </tr>
+                            <tr t-att-style="'color:' + ('green' if sheet.profit >= 0 else 'red')">
+                                <td style="padding:4px 0;font-weight:bold;">Profit / Loss:</td>
+                                <td style="text-align:right;font-weight:bold;">
+                                    <t t-esc="sheet.profit"/>
+                                    <t t-esc="sheet.currency_id.name"/>
+                                    (<t t-esc="'%.1f%%' % sheet.profit_percentage"/>)
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </t>
+</template>
+
+</data>
+</odoo>

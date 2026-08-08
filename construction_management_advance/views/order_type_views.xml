@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <record id="view_order_type_list" model="ir.ui.view">
+        <field name="name">order.type.list</field>
+        <field name="model">order.type</field>
+        <field name="arch" type="xml">
+            <list string="Order Types" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_order_type_form" model="ir.ui.view">
+        <field name="name">order.type.form</field>
+        <field name="model">order.type</field>
+        <field name="arch" type="xml">
+            <form string="Order Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_order_type_search" model="ir.ui.view">
+        <field name="name">order.type.search</field>
+        <field name="model">order.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Archived" name="inactive"
+                        domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_order_type" model="ir.actions.act_window">
+        <field name="name">Order Types</field>
+        <field name="res_model">order.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Order Type
+            </p>
+            <p>
+                Order Types defined here appear in the Order Type dropdown
+                on Purchase Requisition lines.
+            </p>
+        </field>
+    </record>
+
+    <!-- Managed from within the Requisition application -->
+    <menuitem id="menu_order_type_config"
+              name="Order Types"
+              parent="menu_purchase_req_root"
+              sequence="20"
+              action="action_order_type"
+              groups="construction_management_advance.group_construction_manager"/>
+
+</data>
+</odoo>

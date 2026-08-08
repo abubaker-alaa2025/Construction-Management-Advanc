@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+<record id="view_job_estimation_form" model="ir.ui.view">
+    <field name="name">job.estimation.form</field>
+    <field name="model">job.estimation</field>
+    <field name="arch" type="xml">
+        <form string="Job Estimation">
+            <header>
+                
+                <button name="action_confirm" string="Confirm" type="object"
+                        invisible="state != 'draft'" class="btn-primary"/>
+                
+                <button name="action_pm_approve" string="PM Approval" type="object"
+                        invisible="state != 'confirmed' or not cm_can_pm_approve"
+                        class="btn-primary"/>
+                <button name="action_fm_approve" string="Financial Manager Approval" type="object"
+                        invisible="state != 'pm_approved' or not cm_can_fm_approve"
+                        class="btn-primary"/>
+                <button name="action_gm_approve" string="General Manager Approval" type="object"
+                        invisible="state != 'fm_approved' or not cm_can_gm_approve"
+                        class="btn-primary"/>
+                <field name="cm_can_gm_approve" invisible="1"/>
+                <field name="cm_can_pm_approve" invisible="1"/>
+                <field name="cm_can_fm_approve" invisible="1"/>
+                <button name="action_create_quotation" string="Create Quotation"
+                        type="object" invisible="state != 'approved'" class="btn-primary"/>
+                <button name="action_reset_draft" string="Reset to Draft" type="object"
+                        invisible="state not in ['cancelled']"
+                        groups="construction_management_advance.group_construction_manager"/>
+                <button name="action_cancel" string="Cancel" type="object"
+                        invisible="state in ['quotation_created','cancelled']"
+                        groups="construction_management_advance.group_construction_manager"/>
+                <field name="state" widget="statusbar"
+                       statusbar_visible="draft,confirmed,pm_approved,fm_approved,approved,quotation_created"/>
+            </header>
+            <sheet>
+                <div class="o_cm_screen_head">
+                    <h2 class="o_cm_screen_title">Job Estimation</h2>
+                    <p class="o_cm_screen_desc">Build a priced estimate from a cost sheet and convert it into a customer quotation.</p>
+                </div>
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_quotation" type="object"
+                            class="oe_stat_button" icon="fa-dollar"
+                            invisible="not sale_order_id">
+                        <span class="o_stat_text">Quotation</span>
+                    </button>
+                </div>
+                <div class="oe_title">
+                    <h1 style="font-size:1.8em; font-weight:700; color:#1a1a1a; letter-spacing:-0.5px;">
+                        <field name="name" readonly="1"/>
+                    </h1>
+                </div>
+
+                <group>
+                    <group>
+                        <field name="customer_id"/>
+                        <field name="cost_sheet_id"/>
+                        <field name="project_id"/>
+                        <field name="analytic_account_id"/>
+                        <field name="pricelist_id"/>
+                        <field name="payment_term_id"/>
+                    </group>
+                    <group>
+                        <field name="date"/>
+                        <field name="company_id"/>
+                        <field name="currency_id"/>
+                        <field name="salesperson_id"/>
+                        <field name="sale_order_id" readonly="1"
+                               invisible="not sale_order_id"/>
+                    </group>
+                </group>
+
+                <group string="Operation &amp; Maintenance" colspan="2">
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        
+                        <field name="remaining_months_display"
+                               string="Remaining Months" readonly="1"/>
+                    </group>
+                </group>
+
+                <notebook>
+                    <page string="Material Estimation">
+                        <field name="material_line_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="line_type" column_invisible="1" force_save="1"/>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="uom_id"/>
+                                <field name="unit_price"/>
+                                <field name="discount"/>
+                                <field name="subtotal" sum="Total"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Labour Estimation">
+                        <field name="labour_line_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="line_type" column_invisible="1" force_save="1"/>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="uom_id"/>
+                                <field name="unit_price"/>
+                                <field name="discount"/>
+                                <field name="subtotal" sum="Total"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Replacement Items">
+                        <field name="replacement_line_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="line_type" column_invisible="1" force_save="1"/>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="uom_id"/>
+                                <field name="unit_price"/>
+                                <field name="discount"/>
+                                <field name="subtotal" sum="Total"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Equipment">
+                        <field name="equipment_line_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="line_type" column_invisible="1" force_save="1"/>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="uom_id"/>
+                                <field name="unit_price"/>
+                                <field name="discount"/>
+                                <field name="subtotal" sum="Total"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Other Costs">
+                        <field name="overhead_line_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="line_type" column_invisible="1" force_save="1"/>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="uom_id"/>
+                                <field name="unit_price"/>
+                                <field name="discount"/>
+                                <field name="subtotal" sum="Total"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Approval Trail"
+                          invisible="state in ['draft','cancelled']">
+                        <group string="PM Approval (Project Manager)">
+                            <group>
+                                <field name="pm_approved_by" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="pm_approved_date" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="FM Approval (Financial Manager)">
+                            <group>
+                                <field name="fm_approved_by" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="fm_approved_date" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="GM Approval (General Manager)">
+                            <group>
+                                <field name="gm_approved_by" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="gm_approved_date" readonly="1"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Notes">
+                        <field name="description_of_estimate"
+                               placeholder="Description of Jobs Estimate..."/>
+                        <field name="additional_notes" placeholder="Additional Notes..."/>
+                    </page>
+                </notebook>
+
+                <!-- ═══════ Totals Box (right-aligned, organized) ═══════ -->
+                <div class="o_cnst_totals_box">
+                    <div class="o_cnst_total_row">
+                        <span class="o_cnst_total_lbl">Total Material</span>
+                        <field name="total_material" widget="monetary" nolabel="1"/>
+                    </div>
+                    <div class="o_cnst_total_row">
+                        <span class="o_cnst_total_lbl">Total Labour</span>
+                        <field name="total_labour" widget="monetary" nolabel="1"/>
+                    </div>
+                    <div class="o_cnst_total_row">
+                        <span class="o_cnst_total_lbl">Total Other Costs</span>
+                        <field name="total_overhead" widget="monetary" nolabel="1"/>
+                    </div>
+                    <div class="o_cnst_total_row">
+                        <span class="o_cnst_total_lbl">Total Replacement Items</span>
+                        <field name="total_replacement" widget="monetary" nolabel="1"/>
+                    </div>
+                    <div class="o_cnst_total_row">
+                        <span class="o_cnst_total_lbl">Total Equipment</span>
+                        <field name="total_equipment" widget="monetary" nolabel="1"/>
+                    </div>
+                    <div class="o_cnst_total_separator"/>
+                    <div class="o_cnst_total_row o_cnst_total_grand">
+                        <span class="o_cnst_total_lbl">Grand Total</span>
+                        <field name="total_estimate" widget="monetary" nolabel="1"/>
+                    </div>
+                    <div class="o_cnst_total_row">
+                        <span class="o_cnst_total_lbl">Monthly Amount</span>
+                        <field name="monthly_amount" widget="monetary" nolabel="1"/>
+                    </div>
+                </div>
+
+            </sheet>
+            <chatter/>
+        </form>
+    </field>
+</record>
+
+<record id="view_job_estimation_list" model="ir.ui.view">
+    <field name="name">job.estimation.list</field>
+    <field name="model">job.estimation</field>
+    <field name="arch" type="xml">
+        <list string="Job Estimations"
+              decoration-success="state == 'quotation_created'"
+              decoration-info="state == 'approved'">
+            <field name="name"/>
+            <field name="customer_id"/>
+            <field name="project_id"/>
+            <field name="date"/>
+            <field name="remaining_months_display" string="Remaining" optional="show"/>
+            <field name="monthly_amount" string="Monthly Amt" optional="show"/>
+            <field name="total_estimate" sum="Total"/>
+            <field name="salesperson_id"/>
+            <field name="state" widget="badge"
+                   decoration-info="state in ['confirmed','pm_approved','fm_approved','approved']"
+                   decoration-success="state == 'quotation_created'"
+                   decoration-danger="state == 'cancelled'"/>
+        </list>
+    </field>
+</record>
+
+<record id="view_job_estimation_search" model="ir.ui.view">
+    <field name="name">job.estimation.search</field>
+    <field name="model">job.estimation</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+            <field name="customer_id"/>
+            <field name="project_id"/>
+            <filter string="PM Approved" name="pm_approved"
+                    domain="[('state','=','pm_approved')]"/>
+            <filter string="FM Approved" name="fm_approved"
+                    domain="[('state','=','fm_approved')]"/>
+            <filter string="GM Approved" name="approved"
+                    domain="[('state','=','approved')]"/>
+            <filter string="Quotation Created" name="quotation"
+                    domain="[('state','=','quotation_created')]"/>
+            <separator/>
+            <filter string="Group by Customer" name="group_customer"
+                    context="{'group_by': 'customer_id'}"/>
+        </search>
+    </field>
+</record>
+
+<record id="action_job_estimation" model="ir.actions.act_window">
+    <field name="name">Job Estimations</field>
+    <field name="res_model">job.estimation</field>
+    <field name="view_mode">list,form</field>
+</record>
+
+</data>
+</odoo>

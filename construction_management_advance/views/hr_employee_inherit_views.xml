@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    
+    <record id="view_hr_employee_form_cm_gm_delegation" model="ir.ui.view">
+        <field name="name">hr.employee.form.cm.approval.delegation</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Approval Delegation"
+                      name="cm_approval_delegation"
+                      invisible="not cm_is_any_approver">
+                    <field name="cm_is_any_approver" invisible="1"/>
+                    <field name="cm_is_pm_user" invisible="1"/>
+                    <field name="cm_is_fm_user" invisible="1"/>
+                    <field name="cm_is_gm_user" invisible="1"/>
+
+                    <div class="text-muted mb-3">
+                        When you are away, nominate a stand-in to approve on
+                        your behalf during the selected period. The delegation
+                        is removed automatically once the period ends.
+                    </div>
+
+                    <group string="Project Manager Delegation"
+                           invisible="not cm_is_pm_user">
+                        <field name="cm_pm_delegate_user_id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="cm_pm_delegate_from"/>
+                        <field name="cm_pm_delegate_to"/>
+                    </group>
+
+                    <group string="Financial Manager Delegation"
+                           invisible="not cm_is_fm_user">
+                        <field name="cm_fm_delegate_user_id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="cm_fm_delegate_from"/>
+                        <field name="cm_fm_delegate_to"/>
+                    </group>
+
+                    <group string="General Manager Delegation"
+                           invisible="not cm_is_gm_user">
+                        <field name="cm_gm_delegate_user_id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="cm_gm_delegate_from"/>
+                        <field name="cm_gm_delegate_to"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+<record id="view_subcontractor_form" model="ir.ui.view">
+    <field name="name">construction.subcontractor.form</field>
+    <field name="model">construction.subcontractor</field>
+    <field name="arch" type="xml">
+        <form string="Subcontractor">
+            <sheet>
+                <div class="o_cm_screen_head">
+                    <h2 class="o_cm_screen_title">Subcontractor</h2>
+                    <p class="o_cm_screen_desc">Maintain subcontractor records and review their linked job orders.</p>
+                </div>
+                <div class="oe_button_box" name="button_box">
+                    <button type="object" name="action_view_job_orders"
+                            class="oe_stat_button" icon="fa-wrench"
+                            invisible="job_order_count == 0">
+                        <field name="job_order_count" widget="statinfo"
+                               string="Job Orders"/>
+                    </button>
+                </div>
+                <div class="oe_title">
+                    <h1><field name="name" placeholder="Subcontractor Name..."/></h1>
+                </div>
+                <!-- FIX: style= moved from <field> to wrapping <div> -->
+                <group>
+                    <label for="partner_id"/>
+                    <div style="font-size:1.3em;">
+                        <field name="partner_id" widget="many2one_avatar_user" nolabel="1"/>
+                    </div>
+                </group>
+                <group>
+                    <group>
+                        <label for="partner_id" string="Company"/>
+                        <div style="font-size:1.3em; font-weight:700;">
+                            <field name="partner_id" domain="[('is_company','=',True)]"
+                                   nolabel="1"/>
+                        </div>
+                        <field name="specialization"/>
+                        <field name="contractor_type"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="city"/>
+                        <field name="country_id"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Job Orders">
+                        <field name="job_order_ids">
+                            <list>
+                                <field name="name"/>
+                                <field name="title"/>
+                                <field name="project_id"/>
+                                <field name="date"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Cost Lines">
+                        <field name="cost_line_ids">
+                            <list>
+                                <field name="cost_sheet_id"/>
+                                <field name="line_type"/>
+                                <field name="description"/>
+                                <field name="planned_qty"/>
+                                <field name="total_cost"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Notes">
+                        <field name="notes" placeholder="Notes..."/>
+                    </page>
+                </notebook>
+            </sheet>
+            <chatter/>
+        </form>
+    </field>
+</record>
+
+<record id="view_subcontractor_kanban" model="ir.ui.view">
+    <field name="name">construction.subcontractor.kanban</field>
+    <field name="model">construction.subcontractor</field>
+    <field name="arch" type="xml">
+        <kanban class="o_kanban_mobile">
+            <field name="name"/>
+            <field name="contractor_type"/>
+            <field name="specialization"/>
+            <field name="email"/>
+            <field name="phone"/>
+            <field name="city"/>
+            <field name="job_order_count"/>
+            <templates>
+                <t t-name="card">
+                    <div class="oe_kanban_card">
+                        <div class="oe_kanban_details">
+                            <strong><field name="name"/></strong>
+                            <div class="o_kanban_tags_section">
+                                <span class="badge rounded-pill text-bg-primary">
+                                    <field name="contractor_type"/>
+                                </span>
+                            </div>
+                            <div t-if="record.specialization.value">
+                                <i class="fa fa-cogs"/> <field name="specialization"/>
+                            </div>
+                            <div t-if="record.email.value">
+                                <i class="fa fa-envelope"/> <field name="email"/>
+                            </div>
+                            <div t-if="record.phone.value">
+                                <i class="fa fa-phone"/> <field name="phone"/>
+                            </div>
+                            <div t-if="record.city.value">
+                                <i class="fa fa-map-marker"/> <field name="city"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+<record id="view_subcontractor_list" model="ir.ui.view">
+    <field name="name">construction.subcontractor.list</field>
+    <field name="model">construction.subcontractor</field>
+    <field name="arch" type="xml">
+        <list string="Subcontractors">
+            <field name="name"/>
+            <field name="contractor_type"/>
+            <field name="specialization"/>
+            <field name="email"/>
+            <field name="phone"/>
+            <field name="city"/>
+            <field name="job_order_count" string="Job Orders"/>
+            <field name="cost_line_count" string="Cost Lines"/>
+        </list>
+    </field>
+</record>
+
+<record id="view_subcontractor_search" model="ir.ui.view">
+    <field name="name">construction.subcontractor.search</field>
+    <field name="model">construction.subcontractor</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+            <field name="specialization"/>
+            <filter string="Civil" name="civil" domain="[('contractor_type','=','civil')]"/>
+            <filter string="Electrical" name="electrical"
+                    domain="[('contractor_type','=','electrical')]"/>
+            <filter string="Mechanical" name="mechanical"
+                    domain="[('contractor_type','=','mechanical')]"/>
+            <separator/>
+            <filter string="Group by Type" name="group_type"
+                    context="{'group_by': 'contractor_type'}"/>
+        </search>
+    </field>
+</record>
+
+<record id="action_subcontractor" model="ir.actions.act_window">
+    <field name="name">Sub Contractors</field>
+    <field name="res_model">res.partner</field>
+    <field name="view_mode">kanban,list,form</field>
+    <field name="domain">[('is_company', '=', True), ('supplier_rank', '&gt;', 0)]</field>
+    <field name="context">{'default_is_company': True, 'default_supplier_rank': 1}</field>
+</record>
+
+</data>
+</odoo>

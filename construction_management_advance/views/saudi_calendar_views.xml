@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+<record id="view_construction_public_holiday_form" model="ir.ui.view">
+    <field name="name">construction.public.holiday.form</field>
+    <field name="model">construction.public.holiday</field>
+    <field name="arch" type="xml">
+        <form string="Public Holiday">
+            <sheet>
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" placeholder="e.g. Eid Al-Fitr Day 1"/>
+                    </h1>
+                </div>
+                <group>
+                    <group>
+                        <field name="date"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="view_construction_public_holiday_list" model="ir.ui.view">
+    <field name="name">construction.public.holiday.list</field>
+    <field name="model">construction.public.holiday</field>
+    <field name="arch" type="xml">
+        <list string="Public Holidays" editable="bottom"
+              decoration-muted="not active">
+            <field name="date"/>
+            <field name="name"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+            <field name="active" widget="boolean_toggle"/>
+        </list>
+    </field>
+</record>
+
+<record id="view_construction_public_holiday_calendar" model="ir.ui.view">
+    <field name="name">construction.public.holiday.calendar</field>
+    <field name="model">construction.public.holiday</field>
+    <field name="arch" type="xml">
+        <calendar string="Public Holidays" date_start="date"
+                  color="company_id" mode="year" quick_create="0">
+            <field name="name"/>
+            <field name="company_id"/>
+        </calendar>
+    </field>
+</record>
+
+<record id="view_construction_public_holiday_search" model="ir.ui.view">
+    <field name="name">construction.public.holiday.search</field>
+    <field name="model">construction.public.holiday</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+            <field name="date"/>
+            <filter string="Active" name="active_only"
+                    domain="[('active','=',True)]"/>
+            <filter string="Archived" name="inactive"
+                    domain="[('active','=',False)]"/>
+            <separator/>
+            <filter string="Group by Year" name="group_year"
+                    context="{'group_by': 'date:year'}"/>
+        </search>
+    </field>
+</record>
+
+<record id="action_construction_public_holiday" model="ir.actions.act_window">
+    <field name="name">Public Holidays</field>
+    <field name="res_model">construction.public.holiday</field>
+    <field name="view_mode">list,calendar,form</field>
+    <field name="context">{'search_default_active_only': 1}</field>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            Add public holidays to exclude from contract duration
+        </p>
+        <p>
+            These holidays will be excluded when computing the
+            <b>Remaining Months</b> on contracting projects, in addition
+            to all Fridays, Saudi Founding Day (Feb 22) and Saudi National
+            Day (Sep 23) which are excluded automatically.
+        </p>
+    </field>
+</record>
+
+</data>
+</odoo>

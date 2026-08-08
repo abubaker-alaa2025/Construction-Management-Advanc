@@ -1,0 +1,296 @@
+/* ── Construction Dashboard ──────────────────────────────────── */
+.o_cnst_dashboard {
+    background: #f0f2f5;
+    overflow-y: auto;
+    height: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+/* Header */
+.o_cnst_header {
+    background: #0f3460;
+    padding: 20px 32px;
+}
+.o_cnst_header h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+.o_cnst_header p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #a8c8f0;
+}
+/* Filters */
+.o_cnst_filters {
+    background: white;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #e8ecf0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.o_cnst_filter_group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.o_cnst_filter_group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+.o_cnst_filter_group select,
+.o_cnst_filter_group input[type="date"] {
+    border: 1px solid #dde2e8;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    color: #333;
+    background: #f8f9fa;
+    outline: none;
+    min-width: 140px;
+    transition: border 0.2s;
+}
+.o_cnst_filter_group select:focus,
+.o_cnst_filter_group input[type="date"]:focus {
+    border-color: #0f3460;
+    background: white;
+}
+.o_cnst_clear_btn {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: auto;
+}
+.o_cnst_clear_btn:hover { background: #fca5a5; }
+/* Loading */
+.o_cnst_loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    gap: 12px;
+    color: #888;
+}
+/* Alert */
+.o_cnst_alert {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 10px 32px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-left: 4px solid #dc2626;
+}
+.o_cnst_alert:hover { background: #fca5a5; }
+
+.o_cnst_alert.o_cnst_alert_warning {
+    background: #fef3c7;
+    color: #b45309;
+    border-left-color: #d97706;
+}
+.o_cnst_alert.o_cnst_alert_warning:hover { background: #fde68a; }
+/* Financial Banner */
+.o_cnst_banner {
+    background: white;
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid #eef0f4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.o_cnst_banner_tile {
+    flex: 1;
+    text-align: center;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.o_cnst_banner_tile:hover { background: #f8f9ff; }
+.o_cnst_banner_sep { width: 1px; background: #eef0f4; margin: 10px 0; }
+.o_cnst_tile_label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+.o_cnst_tile_value {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1a2e;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+.o_cnst_tile_sub {
+    font-size: 10px;
+    color: #999;
+    margin-top: 4px;
+}
+.o_c_dark   { color: #1a1a2e; }
+.o_c_green  { color: #27ae60; }
+.o_c_red    { color: #e74c3c; }
+.o_c_orange { color: #e67e22; }
+.o_c_blue   { color: #2980b9; }
+.o_c_purple { color: #8e44ad; }
+/* KPI Grid */
+.o_cnst_grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px 32px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+/* Cards */
+.o_cnst_card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid #eef0f4;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.o_cnst_card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.09); }
+.o_cnst_card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 14px 14px 0 0;
+}
+.o_cnst_card_blue::before   { background: linear-gradient(90deg, #0f3460, #533483); }
+.o_cnst_card_green::before  { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+.o_cnst_card_orange::before { background: linear-gradient(90deg, #e67e22, #f39c12); }
+.o_cnst_card_teal::before   { background: linear-gradient(90deg, #16a085, #1abc9c); }
+.o_cnst_card_header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.o_cnst_card_icon  { font-size: 22px; }
+.o_cnst_card_title { font-size: 14px; font-weight: 700; color: #1a1a2e; flex: 1; }
+.o_cnst_card_badge {
+    font-size: 11px; font-weight: 600; color: #666;
+    background: #f0f2f5; padding: 3px 10px;
+    border-radius: 20px; cursor: pointer;
+}
+.o_cnst_card_badge:hover { background: #e0e4ea; }
+.o_cnst_stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.o_cnst_stat {
+    flex: 1; min-width: 60px; text-align: center;
+    padding: 12px 6px; border-radius: 10px; cursor: pointer;
+    transition: transform 0.15s;
+}
+.o_cnst_stat:hover { transform: translateY(-2px); }
+.o_cnst_stat_num {
+    display: block;
+    font-size: 28px; font-weight: 800;
+    line-height: 1; letter-spacing: -1px;
+}
+.o_cnst_stat_lbl {
+    display: block;
+    font-size: 9px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px; opacity: 0.75;
+}
+.o_s_gray   { background: #f8f9fa; color: #6c757d; }
+.o_s_yellow { background: #fff3cd; color: #856404; }
+.o_s_teal   { background: #d1ecf1; color: #0c5460; }
+.o_s_green  { background: #d4edda; color: #155724; }
+.o_s_red    { background: #f8d7da; color: #721c24; }
+.o_cnst_progress {
+    height: 5px; background: #f0f2f5;
+    border-radius: 3px; display: flex; overflow: hidden;
+}
+.o_p_gray   { background: #adb5bd; transition: width 0.8s; }
+.o_p_yellow { background: #ffc107; transition: width 0.8s; }
+.o_p_teal   { background: #17a2b8; transition: width 0.8s; }
+.o_p_green  { background: #28a745; transition: width 0.8s; }
+.o_cnst_cta {
+    margin-top: 10px; font-size: 11px; font-weight: 600;
+    color: #aaa; cursor: pointer; text-align: right; transition: color 0.2s;
+}
+.o_cnst_cta:hover { color: #0f3460; }
+@media (max-width: 900px) {
+    .o_cnst_grid { grid-template-columns: 1fr; padding: 16px; }
+    .o_cnst_banner { flex-wrap: wrap; }
+    .o_cnst_banner_sep { display: none; }
+}
+
+/* Purple button */
+.o_construction_purple,
+.o_construction_purple:hover,
+.o_construction_purple:focus,
+.o_construction_purple:active {
+    background-color: #6f42c1 !important;
+    border-color: #6f42c1 !important;
+    color: #ffffff !important;
+}
+.o_construction_purple:hover {
+    background-color: #5a32a3 !important;
+    border-color: #5a32a3 !important;
+}
+
+/* ══════════════ Totals Box (Cost Sheet / Estimate / Abstract) ══════════════ */
+.o_cnst_totals_box {
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: 0;
+    margin-top: 16px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #eef2f7 100%);
+    border: 1px solid #dde2e8;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.o_cnst_totals_box .o_cnst_total_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 13px;
+}
+.o_cnst_totals_box .o_cnst_total_row .o_cnst_total_lbl {
+    color: #555;
+    font-weight: 600;
+}
+.o_cnst_totals_box .o_cnst_total_row .o_field_widget {
+    text-align: right;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+.o_cnst_totals_box .o_cnst_total_separator {
+    height: 1px;
+    background: #cfd6dd;
+    margin: 8px 0;
+}
+.o_cnst_totals_box .o_cnst_total_grand {
+    padding-top: 6px;
+    border-top: 2px solid #0f3460;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f3460;
+}
+.o_cnst_totals_box .o_cnst_total_grand .o_field_widget {
+    color: #0f3460;
+    font-size: 16px;
+    font-weight: 800;
+}

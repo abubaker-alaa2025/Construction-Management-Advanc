@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <record id="view_job_estimation_form_inherit_cm" model="ir.ui.view">
+        <field name="name">job.estimation.form.cm.inherit</field>
+        <field name="model">job.estimation</field>
+        <field name="inherit_id"
+               ref="construction_management_advance.view_job_estimation_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Tag the notebook for CSS coloring -->
+            <xpath expr="//sheet/notebook" position="attributes">
+                <attribute name="class">o_cnst_group_colored_notebook</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</data>
+</odoo>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         Project Task Type (Stage) — add is_job_order_stage flag
+         ═══════════════════════════════════════════════════════════════════════
+         Uses xpath inheritance to append the new field next to the existing
+         name field. No rewriting. Both form and list views are extended.
+         ═════════════════════════════════════════════════════════════════ -->
+
+    <record id="view_task_type_form_inherit_cm" model="ir.ui.view">
+        <field name="name">project.task.type.form.cm.inherit</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <!-- Short-form inheritance: matches the FIRST <field name="name">
+                 which is the stage title field. This is version-stable
+                 because every task_type form has a name field. -->
+            <field name="name" position="after">
+                <field name="is_job_order_stage"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- task_type_list is shipped by project/views/project_views.xml.
+         Safe fallback: inherit only if view exists (inherit_id must exist).
+         task_type_edit is guaranteed; we don't touch the list view to keep
+         the inheritance footprint minimal. -->
+
+    <record id="view_job_order_tasks_search" model="ir.ui.view">
+        <field name="name">project.task.job.order.search</field>
+        <field name="model">project.task</field>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <search string="Job Orders">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="user_ids"/>
+                <field name="stage_id"/>
+                <filter string="Open"
+                        name="open_tasks"
+                        domain="[('state', 'not in', ['1_done', '1_canceled'])]"/>
+                <filter string="Done"
+                        name="done_tasks"
+                        domain="[('state', '=', '1_done')]"/>
+                <filter string="Cancelled"
+                        name="cancelled_tasks"
+                        domain="[('state', '=', '1_canceled')]"/>
+                <separator/>
+                <filter string="Group by Project"
+                        name="group_project"
+                        context="{'group_by': 'project_id'}"/>
+                <filter string="Group by Stage"
+                        name="group_stage"
+                        context="{'group_by': 'stage_id'}"/>
+                <filter string="Group by Status"
+                        name="group_state"
+                        context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_job_order_tasks" model="ir.actions.act_window">
+        <field name="name">Job Orders</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('stage_id.is_job_order_stage', '=', True)]</field>
+        <field name="search_view_id" ref="view_job_order_tasks_search"/>
+        <field name="context">{'search_default_open_tasks': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Job Order tasks yet
+            </p>
+            <p>
+                Job Orders are project tasks whose stage is flagged as
+                <b>Job Order Stage</b>. Mark any task stage with that flag
+                from <i>Configuration → Task Stages</i> to make its tasks
+                appear here.
+            </p>
+        </field>
+    </record>
+
+</data>
+</odoo>

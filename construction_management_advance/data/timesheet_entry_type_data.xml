@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ════════════════════════════════════════════════════════════════
+             Default Timesheet Entry Types
+             ────────────────────────────────────────────────────────────────
+             Two records ship out of the box. New types can be added later
+             from Configuration → Timesheet Entry Types — the UI uses the
+             `code` and `requires_employee` flags to decide whether to show
+             the Employee field on the timesheet entry line.
+             ═══════════════════════════════════════════════════════════════ -->
+
+        <record id="timesheet_entry_type_worker"
+                model="construction.timesheet.entry.type">
+            <field name="name">Worker</field>
+            <field name="code">worker</field>
+            <field name="sequence">10</field>
+            <field name="requires_employee" eval="True"/>
+            <field name="description">Manual labour time logged against an employee.</field>
+        </record>
+
+        <record id="timesheet_entry_type_equipment"
+                model="construction.timesheet.entry.type">
+            <field name="name">Equipment</field>
+            <field name="code">equipment</field>
+            <field name="sequence">20</field>
+            <field name="requires_employee" eval="False"/>
+            <field name="description">Machine / equipment usage time, no employee assignment.</field>
+        </record>
+
+    </data>
+</odoo>

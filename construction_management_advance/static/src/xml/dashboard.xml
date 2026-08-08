@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+<t t-name="construction_management_advance.Dashboard">
+    <div class="o_cnst_dashboard">
+
+        <!-- Header -->
+        <div class="o_cnst_header">
+            <h1><t t-esc="labels.title"/></h1>
+        </div>
+
+        <!-- ═══════════ Global Filter Bar ═══════════ -->
+        <div class="o_cnst_filters">
+            <div class="o_cnst_filter_group">
+                <label><t t-esc="labels.project"/></label>
+                <select t-on-change="(ev) => this.setProject(ev)">
+                    <option value=""><t t-esc="labels.allProjects"/></option>
+                    <t t-foreach="state.projects" t-as="p" t-key="p.id">
+                        <option t-att-value="p.id"
+                                t-att-selected="filters.project_id == p.id">
+                            <t t-esc="p.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+            <div class="o_cnst_filter_group">
+                <label><t t-esc="labels.customer"/></label>
+                <select t-on-change="(ev) => this.setCustomer(ev)">
+                    <option value=""><t t-esc="labels.allCustomers"/></option>
+                    <t t-foreach="state.customers" t-as="c" t-key="c.id">
+                        <option t-att-value="c.id"
+                                t-att-selected="filters.customer_id == c.id">
+                            <t t-esc="c.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+            <div class="o_cnst_filter_group">
+                <label><t t-esc="labels.from"/></label>
+                <input type="date" t-att-value="filters.date_from"
+                       t-on-change="(ev) => this.setDateFrom(ev)"/>
+            </div>
+            <div class="o_cnst_filter_group">
+                <label><t t-esc="labels.to"/></label>
+                <input type="date" t-att-value="filters.date_to"
+                       t-on-change="(ev) => this.setDateTo(ev)"/>
+            </div>
+            <button class="o_cnst_clear_btn" t-on-click="() => this.clearFilters()">
+                ✕ <t t-esc="labels.clear"/>
+            </button>
+        </div>
+
+        <t t-if="!state.loaded">
+            <div class="o_cnst_loading">
+                <div class="o_loading_spinner"/>
+                <span><t t-esc="labels.loading"/></span>
+            </div>
+        </t>
+
+        <t t-if="state.loaded">
+            <!-- Financial Banner -->
+            <div class="o_cnst_banner">
+                <div class="o_cnst_banner_tile" t-on-click="() => this.openContracts()">
+                    <div class="o_cnst_tile_label"><t t-esc="labels.contractsValue"/></div>
+                    <div class="o_cnst_tile_value o_c_blue">
+                        <t t-esc="fmt(state.total_contracts)"/>
+                    </div>
+                    <div class="o_cnst_tile_sub"></div>
+                </div>
+                <div class="o_cnst_banner_sep"/>
+                <div class="o_cnst_banner_tile" t-on-click="() => this.openCostSheets()">
+                    <div class="o_cnst_tile_label"><t t-esc="labels.projectIncome"/></div>
+                    <div class="o_cnst_tile_value o_c_green">
+                        <t t-esc="fmt(state.total_revenue)"/>
+                    </div>
+                    <div class="o_cnst_tile_sub"></div>
+                </div>
+                <div class="o_cnst_banner_sep"/>
+                <div class="o_cnst_banner_tile" t-on-click="() => this.openCostSheets()">
+                    <div class="o_cnst_tile_label"><t t-esc="labels.totalCost"/></div>
+                    <div class="o_cnst_tile_value o_c_dark">
+                        <t t-esc="fmt(state.total_cost)"/>
+                    </div>
+                </div>
+                <div class="o_cnst_banner_sep"/>
+                <div class="o_cnst_banner_tile" t-on-click="() => this.openCostSheets()">
+                    <div class="o_cnst_tile_label"><t t-esc="labels.materials"/></div>
+                    <div class="o_cnst_tile_value o_c_orange">
+                        <t t-esc="fmt(state.total_material)"/>
+                    </div>
+                </div>
+                <div class="o_cnst_banner_sep"/>
+                <div class="o_cnst_banner_tile" t-on-click="() => this.openCostSheets()">
+                    <div class="o_cnst_tile_label"><t t-esc="labels.labour"/></div>
+                    <div class="o_cnst_tile_value o_c_blue">
+                        <t t-esc="fmt(state.total_labour)"/>
+                    </div>
+                </div>
+                <div class="o_cnst_banner_sep"/>
+                <div class="o_cnst_banner_tile" t-on-click="() => this.openCostSheets()">
+                    <div class="o_cnst_tile_label"><t t-esc="labels.overhead"/></div>
+                    <div class="o_cnst_tile_value o_c_purple">
+                        <t t-esc="fmt(state.total_overhead)"/>
+                    </div>
+                </div>
+                <div class="o_cnst_banner_sep"/>
+                <div class="o_cnst_banner_tile" t-on-click="() => this.openWorkers()">
+                    <div class="o_cnst_tile_label"><t t-esc="labels.workers"/></div>
+                    <div class="o_cnst_tile_value o_c_blue">
+                        <t t-esc="state.worker_count"/>
+                    </div>
+                    <div class="o_cnst_tile_sub"></div>
+                </div>
+            </div>
+
+            <!-- Over Cost Alert -->
+            <div class="o_cnst_alert" t-if="state.over_budget > 0"
+                 t-on-click="() => this.openOverBudget()">
+                ⚠️ <strong><t t-esc="state.over_budget"/></strong> <t t-esc="labels.overCostAlert"/>
+            </div>
+            <!-- At Risk Alert -->
+            <div class="o_cnst_alert o_cnst_alert_warning" t-if="state.near_over_budget > 0"
+                 t-on-click="() => this.openNearOverBudget()">
+                ⚠️ <strong><t t-esc="state.near_over_budget"/></strong> <t t-esc="labels.atRiskAlert"/>
+            </div>
+
+            <!-- KPI Grid -->
+            <div class="o_cnst_grid">
+
+                <!-- Job Cost Sheets -->
+                <div class="o_cnst_card o_cnst_card_blue">
+                    <div class="o_cnst_card_header">
+                        <span class="o_cnst_card_icon">📋</span>
+                        <span class="o_cnst_card_title"><t t-esc="labels.jobCostSheets"/></span>
+                        <span class="o_cnst_card_badge"
+                              t-on-click="() => this.openCostSheets()">
+                            <t t-esc="labels.total"/> <t t-esc="state.total_sheets"/>
+                        </span>
+                    </div>
+                    <div class="o_cnst_stats">
+                        <div class="o_cnst_stat o_s_gray"
+                             t-on-click="() => this.openCostSheets('draft')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.draft_sheets"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.draft"/></span>
+                        </div>
+                        <div class="o_cnst_stat o_s_yellow"
+                             t-on-click="() => this.openCostSheets('confirmed')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.confirmed_sheets"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.confirmed"/></span>
+                        </div>
+                        <div class="o_cnst_stat o_s_teal"
+                             t-on-click="() => this.openCostSheets('approved')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.approved_sheets"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.approved"/></span>
+                        </div>
+                        <div class="o_cnst_stat o_s_green"
+                             t-on-click="() => this.openCostSheets('done')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.done_sheets"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.done"/></span>
+                        </div>
+                    </div>
+                    <div class="o_cnst_progress" t-if="state.total_sheets > 0">
+                        <div class="o_p_gray"
+                             t-att-style="'width:' + (state.draft_sheets/state.total_sheets*100) + '%'"/>
+                        <div class="o_p_yellow"
+                             t-att-style="'width:' + (state.confirmed_sheets/state.total_sheets*100) + '%'"/>
+                        <div class="o_p_teal"
+                             t-att-style="'width:' + (state.approved_sheets/state.total_sheets*100) + '%'"/>
+                        <div class="o_p_green"
+                             t-att-style="'width:' + (state.done_sheets/state.total_sheets*100) + '%'"/>
+                    </div>
+                </div>
+
+                <!-- Estimations -->
+                <div class="o_cnst_card o_cnst_card_green">
+                    <div class="o_cnst_card_header">
+                        <span class="o_cnst_card_icon">💰</span>
+                        <span class="o_cnst_card_title"><t t-esc="labels.jobEstimations"/></span>
+                        <span class="o_cnst_card_badge"
+                              t-on-click="() => this.openEstimations()">
+                            <t t-esc="labels.total"/> <t t-esc="state.total_estimations"/>
+                        </span>
+                    </div>
+                    <div class="o_cnst_stats">
+                        <div class="o_cnst_stat o_s_gray"
+                             t-on-click="() => this.openEstimations('draft')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.draft_estimations"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.draft"/></span>
+                        </div>
+                        <div class="o_cnst_stat o_s_teal"
+                             t-on-click="() => this.openEstimations('approved')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.approved_estimations"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.approved"/></span>
+                        </div>
+                        <div class="o_cnst_stat o_s_green"
+                             t-on-click="() => this.openEstimations('quotation_created')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.quotation_created"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.quotation"/></span>
+                        </div>
+                    </div>
+                    <div class="o_cnst_cta" t-on-click="() => this.openEstimations()"><t t-esc="labels.viewAll"/> →</div>
+                </div>
+
+                <!-- Job Orders -->
+                <div class="o_cnst_card o_cnst_card_orange">
+                    <div class="o_cnst_card_header">
+                        <span class="o_cnst_card_icon">🔧</span>
+                        <span class="o_cnst_card_title"><t t-esc="labels.jobOrders"/></span>
+                        <span class="o_cnst_card_badge"
+                              t-on-click="() => this.openOrders()">
+                            <t t-esc="labels.total"/> <t t-esc="state.total_orders"/>
+                        </span>
+                    </div>
+                    <div class="o_cnst_stats">
+                        <div class="o_cnst_stat o_s_yellow"
+                             t-on-click="() => this.openOrders('in_progress')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.inprogress_orders"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.inProgress"/></span>
+                        </div>
+                        <div class="o_cnst_stat o_s_green"
+                             t-on-click="() => this.openOrders('1_done')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.done_orders"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.done"/></span>
+                        </div>
+                    </div>
+                    <div class="o_cnst_cta" t-on-click="() => this.openOrders()"><t t-esc="labels.viewAll"/> →</div>
+                </div>
+
+                <!-- Purchase Requisitions -->
+                <div class="o_cnst_card o_cnst_card_teal">
+                    <div class="o_cnst_card_header">
+                        <span class="o_cnst_card_icon">📦</span>
+                        <span class="o_cnst_card_title"><t t-esc="labels.purchaseRequisitions"/></span>
+                        <span class="o_cnst_card_badge"
+                              t-on-click="() => this.openRequisitions()">
+                            <t t-esc="labels.total"/> <t t-esc="state.total_requisitions"/>
+                        </span>
+                    </div>
+                    <div class="o_cnst_stats">
+                        <div class="o_cnst_stat o_s_yellow"
+                             t-on-click="() => this.openRequisitions('gm_approval')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.pending_requisitions"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.pending"/></span>
+                        </div>
+                        <div class="o_cnst_stat o_s_teal"
+                             t-on-click="() => this.openRequisitions('approved')">
+                            <span class="o_cnst_stat_num"><t t-esc="state.approved_requisitions"/></span>
+                            <span class="o_cnst_stat_lbl"><t t-esc="labels.approved"/></span>
+                        </div>
+                    </div>
+                    <div class="o_cnst_cta" t-on-click="() => this.openRequisitions()"><t t-esc="labels.viewAll"/> →</div>
+                </div>
+
+            </div>
+        </t>
+    </div>
+</t>
+</templates>

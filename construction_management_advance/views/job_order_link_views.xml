@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <!-- Sale Order — Other Info tab -->
+    <record id="view_order_form_cm_job_order" model="ir.ui.view">
+        <field name="name">sale.order.form.cm.job.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='client_order_ref']" position="after">
+                <field name="cm_project_id"/>
+                <field name="job_order_id"
+                       domain="[('project_id', '=', cm_project_id),
+                                ('stage_id.is_job_order_stage', '=', True)]"
+                       options="{'no_create': True, 'no_quick_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Purchase Order — Other Information tab -->
+    <record id="view_purchase_order_form_cm_job_order" model="ir.ui.view">
+        <field name="name">purchase.order.form.cm.job.order</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="cm_project_id"/>
+                <field name="job_order_id"
+                       domain="[('project_id', '=', cm_project_id),
+                                ('stage_id.is_job_order_stage', '=', True)]"
+                       options="{'no_create': True, 'no_quick_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Customer Invoice / Vendor Bill — Other Info tab -->
+    <record id="view_move_form_cm_job_order" model="ir.ui.view">
+        <field name="name">account.move.form.cm.job.order</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_origin']" position="after">
+                <field name="cm_project_id"/>
+                <field name="job_order_id"
+                       domain="[('project_id', '=', cm_project_id),
+                                ('stage_id.is_job_order_stage', '=', True)]"
+                       options="{'no_create': True, 'no_quick_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+</data>
+</odoo>

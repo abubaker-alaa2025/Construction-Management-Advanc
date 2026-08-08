@@ -1,0 +1,89 @@
+
+
+/* ─── GROUP 1 — date, job type, product, description, reference ─────── */
+.o_cnst_group_colored_notebook td[name="date"],
+.o_cnst_group_colored_notebook td[name="job_type_id"],
+.o_cnst_group_colored_notebook td[name="product_id"],
+.o_cnst_group_colored_notebook td[name="description"],
+.o_cnst_group_colored_notebook td[name="reference"] {
+    background-color: #E3F2FD !important;
+}
+.o_cnst_group_colored_notebook th[data-name="date"],
+.o_cnst_group_colored_notebook th[data-name="job_type_id"],
+.o_cnst_group_colored_notebook th[data-name="product_id"],
+.o_cnst_group_colored_notebook th[data-name="description"],
+.o_cnst_group_colored_notebook th[data-name="reference"] {
+    background-color: #BBDEFB !important;
+    color: #0D47A1 !important;
+}
+
+/* ─── GROUP 2 — planned qty / hours, uom, unit cost ─────────────────── */
+.o_cnst_group_colored_notebook td[name="planned_qty"],
+.o_cnst_group_colored_notebook td[name="quantity"],
+.o_cnst_group_colored_notebook td[name="uom_id"],
+.o_cnst_group_colored_notebook td[name="cost_per_unit"],
+.o_cnst_group_colored_notebook td[name="unit_price"] {
+    background-color: #FFF3E0 !important;
+}
+.o_cnst_group_colored_notebook th[data-name="planned_qty"],
+.o_cnst_group_colored_notebook th[data-name="quantity"],
+.o_cnst_group_colored_notebook th[data-name="uom_id"],
+.o_cnst_group_colored_notebook th[data-name="cost_per_unit"],
+.o_cnst_group_colored_notebook th[data-name="unit_price"] {
+    background-color: #FFE0B2 !important;
+    color: #E65100 !important;
+}
+
+/* ─── GROUP 3 — actuals (purch / vendor / timesheet) + subtotal ─────── */
+.o_cnst_group_colored_notebook td[name="actual_purchase_qty"],
+.o_cnst_group_colored_notebook td[name="actual_vendor_qty"],
+.o_cnst_group_colored_notebook td[name="actual_timesheet_hours"],
+.o_cnst_group_colored_notebook td[name="cost_price_subtotal"],
+.o_cnst_group_colored_notebook td[name="total_cost"],
+.o_cnst_group_colored_notebook td[name="subtotal"],
+.o_cnst_group_colored_notebook td[name="discount"] {
+    background-color: #E8F5E9 !important;
+}
+.o_cnst_group_colored_notebook th[data-name="actual_purchase_qty"],
+.o_cnst_group_colored_notebook th[data-name="actual_vendor_qty"],
+.o_cnst_group_colored_notebook th[data-name="actual_timesheet_hours"],
+.o_cnst_group_colored_notebook th[data-name="cost_price_subtotal"],
+.o_cnst_group_colored_notebook th[data-name="total_cost"],
+.o_cnst_group_colored_notebook th[data-name="subtotal"],
+.o_cnst_group_colored_notebook th[data-name="discount"] {
+    background-color: #C8E6C9 !important;
+    color: #1B5E20 !important;
+}
+
+/* Keep cell color visible during inline editing.
+   Odoo inserts <input>/<select> elements inside the td when a row enters
+   edit mode, and they default to a white background that would otherwise
+   hide the tint. Forcing transparency lets the td's colored background
+   show through. Scoped to the colored notebook only. */
+.o_cnst_group_colored_notebook td[name] > .o_field_widget,
+.o_cnst_group_colored_notebook td[name] > .o_field_widget > input,
+.o_cnst_group_colored_notebook td[name] input.o_input,
+.o_cnst_group_colored_notebook td[name] .o_input {
+    background-color: transparent !important;
+}
+
+/* Screen title banner shown at the top of each main form */
+.o_cm_screen_head {
+    margin: 0 0 12px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #f5a623 0%, #f7b955 100%);
+    color: #ffffff;
+}
+.o_cm_screen_head .o_cm_screen_title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.o_cm_screen_head .o_cm_screen_desc {
+    margin: 2px 0 0 0;
+    font-size: 0.85rem;
+    font-weight: 400;
+    opacity: 0.95;
+}

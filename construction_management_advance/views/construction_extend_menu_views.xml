@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    
+
+    <!-- Update existing menu_job_orders menu to point to the new task action.
+         Odoo's XML parser treats a <menuitem> with an existing id as an
+         update to the record with that id — only the supplied fields change. -->
+    <menuitem id="menu_job_orders"
+              name="Job Orders"
+              parent="menu_job_orders_root"
+              sequence="10"
+              action="action_job_order_tasks"/>
+
+</data>
+</odoo>

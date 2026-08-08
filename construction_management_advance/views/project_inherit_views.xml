@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <record id="view_project_form_inherit_cm" model="ir.ui.view">
+        <field name="name">project.project.form.cm.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_cost_sheets"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-usd">
+                    <field name="cost_sheet_count"
+                           widget="statinfo"
+                           string="Cost Sheets"/>
+                </button>
+                <button name="action_view_estimations"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-calculator">
+                    <field name="estimation_count"
+                           widget="statinfo"
+                           string="Estimations"/>
+                </button>
+                <button name="action_view_job_order_tasks"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-briefcase"
+                        string="Job Orders"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</data>
+</odoo>
